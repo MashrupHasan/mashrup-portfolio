@@ -1108,3 +1108,24 @@ body.article .cite-block a{color:var(--teal-deep);word-break:break-all}
   body.article .fig-pair{grid-template-columns:1fr}
   body.article .tier{grid-template-columns:1fr;gap:6px}
 }
+
+/* ===== LEADERSHIP & VOLUNTEERING ===== */
+.lead-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.lead-card{--acc:var(--teal);--acc-wash:#E3EFED;position:relative;display:flex;flex-direction:column;gap:8px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 32px 24px 36px;overflow:hidden;box-shadow:var(--shadow-rest);transition:box-shadow .5s var(--ease),border-color .35s}
+.lead-card.alt{--acc:var(--rust);--acc-wash:#F4E7DC}
+.lead-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--acc);transform:scaleY(.22);transform-origin:top;transition:transform .7s var(--ease)}
+.lead-card:hover{border-color:rgba(44,122,114,.38);box-shadow:var(--shadow-lift)}
+.lead-card:hover::before{transform:scaleY(1)}
+.lead-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.lead-mark{display:inline-grid;place-items:center;min-width:50px;height:50px;padding:0 10px;border-radius:var(--r-md);background:var(--acc-wash);color:var(--acc);font-family:'DM Mono',monospace;font-size:13px;font-weight:500;letter-spacing:.08em}
+.lead-period{font-family:'DM Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line);border-radius:var(--r-sm);padding:6px 10px;white-space:nowrap}
+.lead-role{font-size:23px;font-weight:600;letter-spacing:-.01em;color:var(--ink);line-height:1.2}
+.lead-org{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc)}
+.lead-desc{margin:8px 0 0;font-size:15px;line-height:1.65;color:var(--ink-soft)}
+.lead-foot{margin-top:auto;padding-top:18px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lead-desc+.lead-foot{margin-top:18px}
+.lead-tags{display:flex;flex-wrap:wrap;gap:6px}
+.lead-tags span{font-family:'DM Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);background:var(--ash,#F4F4F2);border-radius:var(--r-sm);padding:5px 9px}
+.lead-link{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);text-decoration:none;transition:letter-spacing .35s var(--ease)}
+.lead-link:hover{letter-spacing:.14em;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.lead-grid{grid-template-columns:1fr}.lead-card{padding:24px 22px 20px 26px}.lead-role{font-size:20px}}
