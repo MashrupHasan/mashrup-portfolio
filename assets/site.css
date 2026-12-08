@@ -1072,6 +1072,8 @@ body.article .subhero+.sec{overflow:clip}
 
 /* ---------- article components: stat strip, formula, figure grids, tiers, citation ---------- */
 body.article .stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin:30px 0 36px;background:var(--line);border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+body.article .stat-strip:has(>div:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+body.article .stat-strip:has(>div:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
 body.article .stat-strip>div{background:var(--white);padding:22px 20px 20px;border-top:3px solid var(--teal)}
 body.article .stat-strip>div:nth-child(even){border-top-color:var(--rust)}
 body.article .stat-strip b{display:block;font-family:'Cormorant Garamond',serif;font-size:clamp(30px,3vw,42px);font-weight:300;color:var(--ink);line-height:1;letter-spacing:-.02em;margin-bottom:10px;white-space:nowrap}
@@ -1101,7 +1103,7 @@ body.article .cite-k{font-size:10px;letter-spacing:.14em;text-transform:uppercas
 body.article .cite-block p{margin:0;font-size:14px;line-height:1.7;max-width:none}
 body.article .cite-block a{color:var(--teal-deep);word-break:break-all}
 @media(max-width:900px){
-  body.article .stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.article .stat-strip,body.article .stat-strip:has(>div:nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
   body.article .formula-parts{grid-template-columns:1fr}
   body.article .formula-parts>div{border-right:none;border-bottom:1px solid var(--line)}
   body.article .fig-grid-3{grid-template-columns:1fr}
@@ -1129,3 +1131,7 @@ body.article .cite-block a{color:var(--teal-deep);word-break:break-all}
 .lead-link{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);text-decoration:none;transition:letter-spacing .35s var(--ease)}
 .lead-link:hover{letter-spacing:.14em;text-decoration:underline;text-underline-offset:4px}
 @media(max-width:760px){.lead-grid{grid-template-columns:1fr}.lead-card{padding:24px 22px 20px 26px}.lead-role{font-size:20px}}
+
+/* ===== EXPERIENCE: role page links ===== */
+.tl-more{display:inline-flex;align-items:center;gap:10px;margin-top:14px;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);text-decoration:none;border-bottom:1px solid transparent;padding-bottom:3px;transition:gap .35s var(--ease),border-color .3s}
+.tl-more:hover{gap:16px;border-color:currentColor}
