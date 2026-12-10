@@ -16,6 +16,7 @@
   // north to south, so the list reads in the same order as the map
   const REGIONS = [
     {name:'Rangpur Division',    districts:['Panchagarh','Thakurgaon','Dinajpur','Nilphamari','Lalmonirhat','Rangpur','Kurigram','Gaibandha']},
+    {name:'Rajshahi Division',   districts:['Chapainawabganj']},
     {name:'Sylhet Division',     districts:['Sunamganj','Sylhet','Habiganj']},
     {name:'Dhaka Division',      districts:['Tangail','Manikganj','Dhaka']},
     {name:'Khulna Division',     districts:['Satkhira']},
