@@ -1152,10 +1152,10 @@ body.article .cite-block a{color:var(--teal-deep);word-break:break-all}
 .cp-grid .fig-frame{margin-top:20px}
 @media(max-width:760px){.cp-grid{grid-template-columns:1fr}.prose .cp-proj{padding:18px}}
 
-.cp-show{display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;align-items:start;margin:4px 0 36px}
+.cp-show{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start;margin:4px 0 36px}
 .cp-show .fig-frame{margin:0;padding:12px;max-width:none;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
 .cp-show .fig-frame:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(17,20,23,.35)}
-.cp-show .fig-frame img{aspect-ratio:3/4.25;object-fit:cover;object-position:top}
+.cp-show .fig-frame img{aspect-ratio:909/1400;width:100%;height:auto;object-fit:cover;object-position:top}
 .cp-show .fig-caption{margin-top:10px;font-size:12px}
 @media(max-width:760px){.cp-show{grid-template-columns:1fr 1fr}}
 
