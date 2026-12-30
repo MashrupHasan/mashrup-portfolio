@@ -1142,22 +1142,11 @@ body.article .cite-block a{color:var(--teal-deep);word-break:break-all}
 .cp-num{color:var(--rust)}
 .prose .cp-proj h4{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:26px;line-height:1.2;margin:10px 0 12px;color:var(--ink)}
 .prose .cp-proj p{margin-bottom:12px}
-.prose .cp-role{font-size:14px;padding-top:12px;border-top:1px dashed var(--line)}
-.cp-role span{display:inline-block;margin-right:10px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+@media(max-width:760px){.prose .cp-proj{padding:18px}}
 .cp-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .prose .cp-links a{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;transition:border-color .2s,color .2s}
 .prose .cp-links a:hover{border-color:var(--teal);color:var(--teal)}
-.cp-proj .fig-frame{margin:20px 0 0;max-width:none}
-.cp-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
-.cp-grid .fig-frame{margin-top:20px}
-@media(max-width:760px){.cp-grid{grid-template-columns:1fr}.prose .cp-proj{padding:18px}}
 
-.cp-show{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start;margin:4px 0 36px}
-.cp-show .fig-frame{margin:0;padding:12px;max-width:none;transition:transform .5s cubic-bezier(.22,1,.36,1),box-shadow .5s}
-.cp-show .fig-frame:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(17,20,23,.35)}
-.cp-show .fig-frame img{aspect-ratio:909/1400;width:100%;height:auto;object-fit:cover;object-position:top}
-.cp-show .fig-caption{margin-top:10px;font-size:12px}
-@media(max-width:760px){.cp-show{grid-template-columns:1fr 1fr}}
 
 /* ---------- Shikorh leadership page ---------- */
 body.sk{--sk-brown:#4F4541;--sk-terra:#C27A57;--sk-peach:#EFAE88;--sk-sand:#F4D9A6;--sk-slate:#9FB0B8}
@@ -1254,7 +1243,3 @@ body.article .sk-bento .sk-tile:hover img{transform:scale(1.05)}
 .sk-bento .sk-tile.tall{grid-row:span 4}
 @media(max-width:760px){.sk-bento .sk-tile.tall{grid-row:span 2}}
 
-.prose .cp-excerpt{margin:18px 0 6px;padding:18px 22px;border:1px dashed var(--line);border-radius:var(--r-lg);background:var(--ash,#f6f4ef)}
-.cp-ex-label,.cp-ex-note{display:block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
-.prose .cp-excerpt p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.5;margin:12px 0 0;color:var(--ink)}
-.cp-ex-note{margin-top:14px;color:var(--ink-soft)}
