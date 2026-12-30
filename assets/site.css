@@ -1253,3 +1253,8 @@ body.article .sk-bento .sk-tile:hover img{transform:scale(1.05)}
 .sk-bento{grid-auto-flow:dense}
 .sk-bento .sk-tile.tall{grid-row:span 4}
 @media(max-width:760px){.sk-bento .sk-tile.tall{grid-row:span 2}}
+
+.prose .cp-excerpt{margin:18px 0 6px;padding:18px 22px;border:1px dashed var(--line);border-radius:var(--r-lg);background:var(--ash,#f6f4ef)}
+.cp-ex-label,.cp-ex-note{display:block;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.prose .cp-excerpt p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;line-height:1.5;margin:12px 0 0;color:var(--ink)}
+.cp-ex-note{margin-top:14px;color:var(--ink-soft)}
