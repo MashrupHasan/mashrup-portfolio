@@ -15,7 +15,7 @@
 <script data-goatcounter="https://mashruphasan.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body class="article">
 
 <div id="cdot"></div>
 <div id="cring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#2C7A72" stroke-width="1"/><line x1="18" y1="0" x2="18" y2="6" stroke="#2C7A72" stroke-width="1"/><line x1="18" y1="30" x2="18" y2="36" stroke="#2C7A72" stroke-width="1"/><line x1="0" y1="18" x2="6" y2="18" stroke="#2C7A72" stroke-width="1"/><line x1="30" y1="18" x2="36" y2="18" stroke="#2C7A72" stroke-width="1"/></svg></div>
@@ -69,6 +69,7 @@
     <div class="prose" data-a>
       <h3>Overview</h3>
       <p>Retail investors in Bangladesh's stock market often hold securities across more than one Beneficiary Owner (BO) account with different brokers, with no single place to see combined performance. Reconciling gain/loss, allocation, and dividend income across accounts is typically a manual, spreadsheet-driven chore repeated at every broker's end-of-day statement.</p>
+      <div class="stat-strip"><div><b>3</b><span>broker statement formats imported: LankaBangla, Royal Capital and Shanta</span></div><div><b>6</b><span>metrics in the portfolio risk scorecard</span></div><div><b>10 days</b><span>of daily restore points kept in the browser</span></div><div><b>1 file</b><span>for the whole interface, with no build step</span></div></div>
       <p>StockTrek started as a single-file dashboard and has grown into a full portfolio platform (the current release is v2.02). The interface is still one HTML file with no build step, with Chart.js for the visualizations, now hosted on Firebase. Users sign in with email or Google, and each portfolio syncs to its own Firestore space and is mirrored in the browser, which also keeps a daily restore point for the last 10 days.</p>
 
       <figure class="pshow" data-a>
@@ -104,7 +105,7 @@
         <li><strong>Built for phone and laptop.</strong> On laptops, a sidebar holds every view. On phones it becomes a slide-in menu with a bottom navigation bar (Home, Market, Planner, Watchlist, All Menu), with larger readable type, and print works on phones too.</li>
       </ol>
 
-      <figure class="fig-frame">
+      <figure class="fig-frame fig-side">
         <img src="../assets/projects/stocktrek-v2-mobile.webp" alt="Two phone screenshots of StockTrek: the consolidated dashboard with intraday P/L and breadth cards, and the Live Market Pulse view, each with a bottom navigation bar for Home, Market, Planner, Watchlist and All Menu.">
         <figcaption class="fig-caption">The same app on a phone: a menu button replaces the sidebar, and a bottom bar (Home, Market, Planner, Watchlist, All Menu) keeps the main views a thumb away. Sample portfolio.</figcaption>
       </figure>

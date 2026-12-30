@@ -1,6 +1,7 @@
 /* ---------- research coverage atlas: choropleth map + linked details panel ---------- */
 (function(){
   const DATA = window.BD_MAP_DATA;
+  const TOUCH = window.matchMedia('(hover:none)').matches;
   const atlas = document.getElementById('atlas');
   const mount = document.getElementById('bdMap');
   const panel = document.getElementById('atlasPanel');
@@ -126,13 +127,13 @@
         <span class="ap-div-bar"><i style="width:${Math.max(6, n / max * 100)}%"></i></span>
       </div>`;
     }).join('');
-    return `<div class="ap-idle"><div class="ap-kicker">Studies by division</div><div class="ap-divs">${rows}</div><div class="ap-hint">Hover the map or a division &middot; click to pin</div></div>`;
+    return `<div class="ap-idle"><div class="ap-kicker">Studies by division</div><div class="ap-divs">${rows}</div><div class="ap-hint">${TOUCH?'Tap the map or a division':'Hover the map or a division &middot; click to pin'}</div></div>`;
   }
 
   // Drill-down: divisions -> districts -> studies. A division lists its districts rather
   // than every study, so the tallest panel state stays short enough to fit one screen.
   function detail(f){
-    const top = pinned ? `<button type="button" class="ap-back">&larr; All divisions</button>` : `<span class="ap-pin-hint">Click to pin</span>`;
+    const top = pinned ? `<button type="button" class="ap-back">&larr; All divisions</button>` : `<span class="ap-pin-hint">${TOUCH?'Tap to pin':'Click to pin'}</span>`;
     const r = f.type === 'region' ? regions.find(r => r.name === f.id) : null;
     if(r && r.districts.length > 1){
       const max = Math.max(...r.districts.map(d => dedupe(itemsFor(d)).length));

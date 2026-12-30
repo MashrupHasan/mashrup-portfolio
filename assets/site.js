@@ -124,7 +124,7 @@
   // Content that should reveal individually rather than as one block. 'fade' skips the
   // translate so it can't fight the inline transform that data-tilt/data-magnet write.
   const TARGETS=[
-    ['.pub',''], ['.tl-item',''], ['.egrid > .card',''], ['.pcard','fade'], ['.acard','fade'],
+    ['.pub',''], ['.egrid > .card',''], ['.pcard','fade'], ['.acard','fade'],
     ['.skill-box','fade'], ['.bcard','fade'], ['.gfx-item','fade'], ['.vid-item','fade'], ['.awrow > div','fade'],
     ['.prose > h3',''], ['.prose > p',''], ['.prose > ol',''], ['.prose > ul',''],
     ['.fig-frame',''], ['.pshow',''], ['.ms-list > li',''],
@@ -357,4 +357,67 @@
     f.appendChild(z);
     img.addEventListener('click',()=>{ lbImg.src=img.currentSrc||img.src; lbImg.alt=img.alt; lb.classList.add('open'); });
   });
+})();
+
+/* ---------- home: career timeline (bars to scale, role details) ---------- */
+(function(){
+  const xp=document.querySelector('[data-xp]'); if(!xp) return;
+  const roles=[...xp.querySelectorAll('.xp-role')], wide=window.matchMedia('(min-width:1001px)');
+  const month=s=>{ const p=s.split('-'); return p[0]*12+(p[1]-1); };
+  const from=roles.map(r=>month(r.dataset.from)), today=new Date();
+  const thisMonth=today.getFullYear()*12+today.getMonth();
+  const now=Math.max(thisMonth+(today.getDate()-1)/31, Math.max(...from)+.5);
+  const start=Math.min(...from)-1, end=now+(now-start)*.05, pct=m=>(m-start)/(end-start)*100;
+
+  // months are counted inclusively: Jul to Sep is 3 months
+  const span=n=>{ const y=Math.floor(n/12), m=n%12; return [y?y+' yr':'', m?m+(m>1?' mos':' mo'):''].filter(Boolean).join(' '); };
+  roles.forEach((r,i)=>{
+    const to=r.dataset.to?month(r.dataset.to)+1:now, bar=r.querySelector('.xp-bar'), w=pct(to)-pct(from[i]);
+    bar.style.setProperty('--l',pct(from[i])+'%'); bar.style.setProperty('--w',w+'%');
+    bar.firstElementChild.textContent=span(Math.max(1,(r.dataset.to?to:thisMonth+1)-from[i]));
+    r.style.setProperty('--d',i*.09+'s');
+  });
+
+  // a duration sits inside its bar when it fits, beside it when it doesn't
+  const fit=()=>roles.forEach(r=>{ const bar=r.querySelector('.xp-bar'); bar.classList.toggle('out',bar.offsetWidth<bar.firstElementChild.offsetWidth+(r.dataset.to?18:24)); });
+  fit(); window.addEventListener('resize',fit); if(document.fonts) document.fonts.ready.then(fit);
+
+  // year lines and the "now" line run through every row
+  const ticks=xp.querySelector('.xp-ticks'), img=[], pos=[];
+  img.push('repeating-linear-gradient(to bottom,var(--rust) 0 4px,transparent 4px 8px)'); pos.push(pct(now)+'% 0');
+  for(let y=Math.ceil(start/12);y*12<now;y++){
+    img.push('linear-gradient(var(--line),var(--line))'); pos.push(pct(y*12)+'% 0');
+    if(pct(now)-pct(y*12)>14) ticks.insertAdjacentHTML('beforeend','<span style="left:'+pct(y*12)+'%">'+y+'</span>');
+  }
+  ticks.insertAdjacentHTML('beforeend','<span class="t-now" style="left:'+pct(now)+'%">Now</span>');
+  xp.querySelectorAll('.xp-track').forEach(t=>{ t.style.backgroundImage=img.join(','); t.style.backgroundPosition=pos.join(','); t.style.backgroundSize='1px 100%'; });
+
+  // wide: one role is always selected; narrow: each role opens and closes on its own
+  const sync=()=>roles.forEach(r=>r.firstElementChild.setAttribute('aria-expanded',r.classList.contains(wide.matches?'is-on':'is-open')));
+  function pick(r){
+    if(r.classList.contains('is-on')) return;
+    roles.forEach(o=>o.classList.remove('is-on','swap'));
+    r.classList.add('is-on','swap');
+  }
+  roles.forEach((r,i)=>{
+    const b=r.firstElementChild;
+    b.addEventListener('click',()=>{ if(!wide.matches) r.classList.toggle('is-open'); pick(r); sync(); });
+    b.addEventListener('keydown',e=>{
+      const d={ArrowDown:1,ArrowUp:-1}[e.key]; if(!d) return;
+      const n=roles[i+d]; if(!n) return;
+      e.preventDefault(); n.firstElementChild.focus(); if(wide.matches){ pick(n); sync(); }
+    });
+  });
+  wide.addEventListener('change',sync);
+  xp.classList.add('xp-live'); sync();
+
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  xp.classList.add('xp-wait');
+  const io=new IntersectionObserver(es=>{
+    if(!es.some(e=>e.isIntersecting)) return;
+    io.disconnect(); xp.classList.add('xp-go');
+    requestAnimationFrame(()=>requestAnimationFrame(()=>xp.classList.remove('xp-wait')));
+    setTimeout(()=>{ xp.classList.remove('xp-go'); xp.classList.add('xp-done'); },2400);
+  },{rootMargin:'0px 0px -18% 0px'});
+  io.observe(xp);
 })();

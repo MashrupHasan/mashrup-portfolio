@@ -15,7 +15,7 @@
 <script data-goatcounter="https://mashruphasan.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
-<body>
+<body class="article">
 
 <div id="cdot"></div>
 <div id="cring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="#2C7A72" stroke-width="1"/><line x1="18" y1="0" x2="18" y2="6" stroke="#2C7A72" stroke-width="1"/><line x1="18" y1="30" x2="18" y2="36" stroke="#2C7A72" stroke-width="1"/><line x1="0" y1="18" x2="6" y2="18" stroke="#2C7A72" stroke-width="1"/><line x1="30" y1="18" x2="36" y2="18" stroke="#2C7A72" stroke-width="1"/></svg></div>
@@ -69,20 +69,22 @@
     <div class="prose" data-a>
       <h3>Overview</h3>
       <p>Most AOI (Area of Interest) workflows stop at a raster or vector layer sitting inside a GIS. MapToMatrix pushes one step further: it converts an AOI shapefile into a plain-text, human-and-script-readable matrix, where every cell is classified 0 (outside the AOI), 1 (inside), or 2 (boundary), and the matrix itself is annotated with latitude labels down the right edge and longitude labels along the bottom.</p>
+      <div class="stat-strip"><div><b>3</b><span>cell classes: outside, inside and boundary</span></div><div><b>3 km</b><span>default pixel size, adjustable per run</span></div><div><b>2</b><span>free platforms: Google Earth Engine and Colab</span></div></div>
       <p>The pipeline splits cleanly across two free platforms. A Google Earth Engine script takes an uploaded shapefile asset and exports a classified raster grid to Google Drive at a chosen pixel resolution (3000&nbsp;m / ~3&nbsp;km by default). A Google Colab script then reads that GeoTIFF and writes it out as a coordinate-labeled <code>.txt</code> matrix, with adjustable label density so wide rasters don't end up with unreadably dense coordinate ticks.</p>
 
-      <figure class="fig-frame" style="overflow-x:auto">
-        <pre class="mono" style="font-size:9px;line-height:1.5;color:var(--ink-soft);white-space:pre;margin:0">00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000222000000000     25.209
-00000000000000000000000000000000000000000000000000000000000000000000000000000000000000002211200000000     25.206
-00000000000000000000000000000000000000000000000000000000000000222222222000000000000000222111120000000     25.203
-00000000000000000022200000000000000000000000000000020000222222111111112222222122000202211111122200000       25.2
-00000000000000000022222222222222000000000022222222222222211111111111111111112212222222111111111122200     25.198
-00000000000000000002111111111111222222222221111111111111111111111111111111111111111111111111111111122     25.195
-00000000000000000002211111111111111111111111111111111111111111111111111111111111111111111111111111222     25.192
-00000000000000000002211111111111111111111111111111111111111111111111111111111111111111111111111111200      25.19
-00000000000000000022111111111111111111111111111111111111111111111111111111111111111111111111111112200     25.187
-00000000000000000022111111111111111111111111111111111111111111111111111111111111111111111111111112000     25.184
-     91.02              91.05              91.08              91.10              91.13              91.16              91.18              91.21              91.24              91.26              91.29</pre>
+      <figure class="fig-frame mx-frame">
+        <div class="mx-key mono" aria-hidden="true"><span><b></b>1 inside</span><span><i></i>2 boundary</span><span><u></u>0 outside</span></div>
+        <pre class="mono mx">00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000<b>222</b>000000000<u>     25.209</u>
+0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000<b>22</b><i>11</i><b>2</b>00000000<u>     25.206</u>
+00000000000000000000000000000000000000000000000000000000000000<b>222222222</b>000000000000000<b>222</b><i>1111</i><b>2</b>0000000<u>     25.203</u>
+000000000000000000<b>222</b>000000000000000000000000000000<b>2</b>0000<b>222222</b><i>11111111</i><b>2222222</b><i>1</i><b>22</b>000<b>2</b>0<b>22</b><i>111111</i><b>222</b>00000<u>       25.2</u>
+000000000000000000<b>22222222222222</b>0000000000<b>222222222222222</b><i>1111111111111111111</i><b>22</b><i>1</i><b>2222222</b><i>1111111111</i><b>222</b>00<u>     25.198</u>
+0000000000000000000<b>2</b><i>111111111111</i><b>22222222222</b><i>11111111111111111111111111111111111111111111111111111111</i><b>22</b><u>     25.195</u>
+0000000000000000000<b>22</b><i>11111111111111111111111111111111111111111111111111111111111111111111111111111</i><b>222</b><u>     25.192</u>
+0000000000000000000<b>22</b><i>11111111111111111111111111111111111111111111111111111111111111111111111111111</i><b>2</b>00<u>      25.19</u>
+000000000000000000<b>22</b><i>11111111111111111111111111111111111111111111111111111111111111111111111111111</i><b>22</b>00<u>     25.187</u>
+000000000000000000<b>22</b><i>11111111111111111111111111111111111111111111111111111111111111111111111111111</i><b>2</b>000<u>     25.184</u>
+<u>  91.02     91.05     91.08    91.10    91.13     91.16     91.18    91.21    91.24     91.26     91.29</u></pre>
         <figcaption class="fig-caption">Excerpt of a real generated AOI matrix over an area near 91°E, 25°N: cells classified 0 (outside), 1 (inside), or 2 (boundary), with latitude labels on the right and longitude labels along the bottom. Full matrices run to the raster's actual dimensions; this is the top slice of one example run.</figcaption>
       </figure>
 
